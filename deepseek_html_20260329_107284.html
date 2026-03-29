@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Banner 3 - Fashion Editorial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', 'Times New Roman', serif;
+            background: #f5f0eb;
+        }
+
+        .premium-banner {
+            height: 100vh;
+            min-height: 600px;
+            background: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Abstract fashion shape */
+        .shape {
+            position: absolute;
+            right: -10%;
+            top: 20%;
+            width: 60%;
+            height: 80%;
+            background: radial-gradient(ellipse, rgba(0,0,0,0.03) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: rotate(-15deg);
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 4rem;
+            width: 100%;
+        }
+
+        .tagline {
+            font-size: 0.8rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: #8b7355;
+            margin-bottom: 1.5rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1 {
+            font-size: 6rem;
+            font-weight: 400;
+            color: #1a1a1a;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+        }
+
+        .italic-text {
+            font-style: italic;
+            font-weight: 300;
+            display: block;
+            font-size: 4rem;
+            color: #8b7355;
+        }
+
+        .description {
+            max-width: 500px;
+            font-family: 'Inter', sans-serif;
+            color: #4a4a4a;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            padding: 16px 48px;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary:hover {
+            background: #8b7355;
+            transform: translateY(-2px);
+        }
+
+        /* Runway line effect */
+        .runway-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #8b7355, #8b7355, transparent);
+        }
+
+        /* Collection dots */
+        .collection-dots {
+            position: absolute;
+            bottom: 2rem;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ccc;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: #8b7355;
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .italic-text { font-size: 2rem; }
+            .content { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="premium-banner">
+        <div class="shape"></div>
+        <div class="content">
+            <div class="tagline">AW24 COLLECTION</div>
+            <h1>
+                Timeless<br>
+                <span class="italic-text">Elegance</span>
+            </h1>
+            <div class="description">
+                Discover the art of refined dressing. Each piece tells a story 
+                of craftsmanship, heritage, and modern sophistication.
+            </div>
+            <button class="btn-primary" id="shopBtn">EXPLORE COLLECTION</button>
+        </div>
+        <div class="runway-line"></div>
+        <div class="collection-dots">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentDot = 0;
+        const dots = document.querySelectorAll('.dot');
+        const texts = [
+            { tag: "AW24 COLLECTION", title: "Timeless", italic: "Elegance", desc: "Discover the art of refined dressing." },
+            { tag: "SS25 PREVIEW", title: "Modern", italic: "Silhouettes", desc: "Bold shapes for the new season." },
+            { tag: "LIMITED EDITION", title: "Artisan", italic: "Craft", desc: "Handcrafted pieces, uniquely yours." },
+            { tag: "PRE-FALL", title: "Urban", italic: "Chic", desc: "City-inspired sophistication." }
+        ];
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                dots.forEach(d => d.classList.remove('active'));
+                dot.classList.add('active');
+                currentDot = index;
+                
+                const content = texts[index];
+                document.querySelector('.tagline').textContent = content.tag;
+                document.querySelector('h1').innerHTML = `${content.title}<br><span class="italic-text">${content.italic}</span>`;
+                document.querySelector('.description').textContent = content.desc;
+            });
+        });
+
+        document.getElementById('shopBtn').addEventListener('click', () => {
+            alert('Discover our new collection. Complimentary shipping worldwide.');
+        });
+    </script>
+</body>
+</html>

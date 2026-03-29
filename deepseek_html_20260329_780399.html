@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero 6: SaaS Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: #f8fafc;
+        }
+
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            display: flex;
+            align-items: center;
+            padding: 4rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .content h1 {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .content p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .stats {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #3b82f6;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        .btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        /* Dashboard Mockup */
+        .dashboard {
+            background: #0f172a;
+            border-radius: 24px;
+            padding: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            border: 1px solid #334155;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #334155;
+        }
+
+        .metric {
+            background: #1e293b;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .metric-value {
+            color: #3b82f6;
+            font-weight: bold;
+        }
+
+        .metric-label {
+            color: #64748b;
+            font-size: 0.75rem;
+        }
+
+        .chart {
+            margin: 1.5rem 0;
+        }
+
+        .bar-container {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-end;
+            height: 150px;
+        }
+
+        .bar {
+            flex: 1;
+            background: #3b82f6;
+            border-radius: 4px 4px 0 0;
+            transition: height 0.3s;
+        }
+
+        .bar-labels {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .bar-label {
+            flex: 1;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 768px) {
+            .container { grid-template-columns: 1fr; gap: 2rem; }
+            .content h1 { font-size: 2rem; }
+            .stats { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="container">
+            <div class="content">
+                <h1>Analytics that drive<br>business growth</h1>
+                <p>Track your metrics in real-time with our intelligent dashboard. Make data-driven decisions.</p>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-number" id="stat1">0</div>
+                        <div class="stat-label">Active Users</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" id="stat2">0</div>
+                        <div class="stat-label">Revenue Growth</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" id="stat3">0</div>
+                        <div class="stat-label">Data Points</div>
+                    </div>
+                </div>
+                <button class="btn" id="dashboardBtn">Start Free Trial →</button>
+            </div>
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <div class="metric">
+                        <div class="metric-value">$12,345</div>
+                        <div class="metric-label">MRR</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">+23%</div>
+                        <div class="metric-label">Growth</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">98.5%</div>
+                        <div class="metric-label">Uptime</div>
+                    </div>
+                </div>
+                <div class="chart">
+                    <div class="bar-container" id="barContainer">
+                        <div class="bar" style="height: 80px;"></div>
+                        <div class="bar" style="height: 120px;"></div>
+                        <div class="bar" style="height: 60px;"></div>
+                        <div class="bar" style="height: 140px;"></div>
+                        <div class="bar" style="height: 100px;"></div>
+                    </div>
+                    <div class="bar-labels">
+                        <div class="bar-label">Mon</div>
+                        <div class="bar-label">Tue</div>
+                        <div class="bar-label">Wed</div>
+                        <div class="bar-label">Thu</div>
+                        <div class="bar-label">Fri</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Animate stats counting
+        function animateNumber(element, target) {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 20);
+        }
+        
+        animateNumber(document.getElementById('stat1'), 15420);
+        animateNumber(document.getElementById('stat2'), 47);
+        animateNumber(document.getElementById('stat3'), 894000);
+        
+        // Animate bars on hover
+        const bars = document.querySelectorAll('.bar');
+        const originalHeights = [80, 120, 60, 140, 100];
+        
+        document.querySelector('.dashboard').addEventListener('mouseenter', () => {
+            bars.forEach((bar, i) => {
+                bar.style.transition = 'height 0.3s';
+                bar.style.height = (originalHeights[i] + 40) + 'px';
+            });
+        });
+        
+        document.querySelector('.dashboard').addEventListener('mouseleave', () => {
+            bars.forEach((bar, i) => {
+                bar.style.height = originalHeights[i] + 'px';
+            });
+        });
+        
+        document.getElementById('dashboardBtn').addEventListener('click', () => {
+            alert('Welcome! Your 14-day free trial starts now.');
+        });
+    </script>
+</body>
+</html>

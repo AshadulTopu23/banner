@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero 3: The Minimalist Counter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #ffffff;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2rem 4rem;
+            position: relative;
+        }
+
+        .top-right {
+            text-align: right;
+            font-size: 5rem;
+            font-weight: 700;
+            color: #e0e0e0;
+            letter-spacing: -2px;
+        }
+
+        .center {
+            text-align: center;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+        }
+
+        .center h1 {
+            font-size: 4rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .center p {
+            color: #666;
+            font-size: 1.2rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            position: relative;
+            z-index: 2;
+        }
+
+        .scroll-indicator {
+            font-size: 0.85rem;
+            color: #999;
+            letter-spacing: 1px;
+        }
+
+        .progress {
+            width: 100px;
+            height: 2px;
+            background: #e0e0e0;
+            position: relative;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: #000;
+            transition: width 0.3s ease;
+        }
+
+        .thin-line {
+            width: 100%;
+            height: 1px;
+            background: #e0e0e0;
+            margin: 1rem 0;
+        }
+
+        .counter-control {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .counter-btn {
+            background: transparent;
+            border: 1px solid #ddd;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .counter-btn:hover {
+            background: #000;
+            color: white;
+            border-color: #000;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 1rem; }
+            .top-right { font-size: 2.5rem; }
+            .center h1 { font-size: 2rem; }
+            .counter-control { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="top-right" id="counterDisplay">01</div>
+        
+        <div class="center">
+            <h1>Design that speaks<br>in numbers</h1>
+            <p>Every project tells a story. Every number represents progress.</p>
+            <div class="counter-control">
+                <button class="counter-btn" id="decrement">−</button>
+                <button class="counter-btn" id="increment">+</button>
+                <button class="counter-btn" id="reset">Reset</button>
+            </div>
+        </div>
+        
+        <div class="bottom">
+            <div class="scroll-indicator">SCROLL</div>
+            <div class="progress">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let counter = 1;
+        const counterDisplay = document.getElementById('counterDisplay');
+        const progressFill = document.getElementById('progressFill');
+        
+        function updateCounter() {
+            // Format with leading zero
+            counterDisplay.textContent = counter.toString().padStart(2, '0');
+            // Update progress bar (max 10 for demo)
+            let progressPercent = (counter / 10) * 100;
+            progressFill.style.width = Math.min(100, progressPercent) + '%';
+            
+            // Change color based on value
+            if (counter > 7) {
+                counterDisplay.style.color = '#ff6b6b';
+            } else if (counter > 4) {
+                counterDisplay.style.color = '#ffd93d';
+            } else {
+                counterDisplay.style.color = '#e0e0e0';
+            }
+        }
+        
+        document.getElementById('increment').addEventListener('click', () => {
+            if (counter < 10) {
+                counter++;
+                updateCounter();
+            }
+        });
+        
+        document.getElementById('decrement').addEventListener('click', () => {
+            if (counter > 1) {
+                counter--;
+                updateCounter();
+            }
+        });
+        
+        document.getElementById('reset').addEventListener('click', () => {
+            counter = 1;
+            updateCounter();
+        });
+        
+        // Simulate scroll progress
+        window.addEventListener('scroll', () => {
+            let scrolled = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+            progressFill.style.width = scrolled + '%';
+        });
+        
+        updateCounter();
+    </script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero 4: Glassmorphism Cards</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            color: rgba(255,255,255,0.8);
+            line-height: 1.5;
+        }
+
+        .cta-wrapper {
+            text-align: center;
+        }
+
+        .cta-button {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 14px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2rem; }
+            .card-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="container">
+            <div class="header">
+                <h1>✨ Modern Solutions<br>For Modern Problems</h1>
+                <p>Experience the next generation of digital products</p>
+            </div>
+            
+            <div class="card-grid">
+                <div class="card" data-feature="speed">
+                    <div class="icon">⚡</div>
+                    <h3>Lightning Fast</h3>
+                    <p>Optimized performance that loads instantly, keeping your users engaged.</p>
+                </div>
+                <div class="card" data-feature="security">
+                    <div class="icon">🔒</div>
+                    <h3>Bank-Level Security</h3>
+                    <p>Your data is protected with enterprise-grade encryption standards.</p>
+                </div>
+                <div class="card" data-feature="scalable">
+                    <div class="icon">📈</div>
+                    <h3>Scalable Infrastructure</h3>
+                    <p>Grow without limits with our elastic cloud architecture.</p>
+                </div>
+            </div>
+            
+            <div class="cta-wrapper">
+                <button class="cta-button" id="mainCta">Start Building →</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cards = document.querySelectorAll('.card');
+        const ctaBtn = document.getElementById('mainCta');
+        
+        cards.forEach(card => {
+            card.addEventListener('click', function() {
+                const feature = this.dataset.feature;
+                cards.forEach(c => c.style.transform = 'translateY(0)');
+                this.style.transform = 'translateY(-10px)';
+                
+                let message = '';
+                switch(feature) {
+                    case 'speed':
+                        message = '⚡ Speed matters! Our architecture ensures sub-second response times.';
+                        break;
+                    case 'security':
+                        message = '🔒 Security first! End-to-end encryption for all your data.';
+                        break;
+                    case 'scalable':
+                        message = '📈 Scale infinitely! Handle millions of users without breaking a sweat.';
+                        break;
+                }
+                alert(message);
+            });
+        });
+        
+        ctaBtn.addEventListener('click', () => {
+            alert('Welcome aboard! Let\'s create something amazing together.');
+        });
+    </script>
+</body>
+</html>

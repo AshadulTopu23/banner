@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Premium Banner Sections</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Grotesk:wght@300;400;500;700&family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Syne:wght@400;700;800&family=Outfit:wght@100;300;400;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=Space+Mono:wght@400;700&family=Righteous&family=Bodoni+Moda:ital,wght@0,400;0,700;1,400&family=Raleway:wght@100;300;400;700;900&family=Cinzel:wght@400;700;900&family=Monoton&family=Orbitron:wght@400;700;900&family=Abril+Fatface&family=Unbounded:wght@300;400;700;900&family=Anton&family=Poiret+One&family=Josefin+Sans:ital,wght@0,100;0,300;0,700;1,300&family=Exo+2:ital,wght@0,200;0,700;0,900;1,200" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:#0a0a0a;color:#fff;overflow-x:hidden}
+
+/* SLIDER NAVIGATION */
+.slider-nav{position:fixed;top:50%;right:20px;transform:translateY(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px}
+.slider-dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.3);cursor:pointer;transition:all 0.3s;border:1px solid rgba(255,255,255,0.5)}
+.slider-dot.active{background:#fff;transform:scale(1.4)}
+.slider-counter{position:fixed;bottom:30px;right:30px;z-index:9999;font-family:'Space Mono',monospace;font-size:12px;color:rgba(255,255,255,0.5)}
+.nav-arrows{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;gap:12px}
+.nav-btn{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,0.3);background:rgba(0,0,0,0.5);color:#fff;cursor:pointer;font-size:18px;backdrop-filter:blur(10px);transition:all 0.3s;display:flex;align-items:center;justify-content:center}
+.nav-btn:hover{background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.6)}
+
+/* SECTION BASE */
+.banner{width:100vw;height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* ============ BANNER 1: MAGNETIC AURORA ============ */
+.b1{background:#000}
+.b1-canvas{position:absolute;inset:0;width:100%;height:100%}
+.b1-content{position:relative;z-index:2;text-align:center}
+.b1 h1{font-family:'Cinzel',serif;font-size:clamp(3rem,8vw,9rem);font-weight:900;letter-spacing:0.2em;background:linear-gradient(135deg,#a8edea,#fed6e3,#a8edea);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.b1 p{font-family:'Cormorant+Garamond',serif;font-size:1.3rem;letter-spacing:0.4em;color:rgba(255,255,255,0.6);margin-top:1rem;text-transform:uppercase}
+
+/* ============ BANNER 2: BRUTALIST GRID ============ */
+.b2{background:#f5f0e8}
+.b2-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(6,1fr)}
+.b2-cell{border:1px solid #000;opacity:0}
+.b2-content{position:relative;z-index:2;mix-blend-mode:multiply}
+.b2 h1{font-family:'Bebas Neue',cursive;font-size:clamp(4rem,13vw,16rem);color:#000;line-height:0.9;letter-spacing:-0.02em}
+.b2 h1 span{color:#ff3300;display:block}
+.b2 .b2-tag{font-family:'Space Mono',monospace;font-size:0.75rem;border:2px solid #000;padding:6px 12px;color:#000;letter-spacing:0.2em;display:inline-block;margin-top:1.5rem}
+
+/* ============ BANNER 3: LIQUID METAL ============ */
+.b3{background:#0d0d0d}
+.b3-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,#1a1a2e 0%,#000 60%)}
+.b3 h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,7vw,8rem);font-weight:900;font-style:italic;background:linear-gradient(180deg,#e8d5b7,#c4a265,#8b6914,#c4a265,#e8d5b7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;position:relative;z-index:2;text-align:center}
+.b3 .b3-line{width:100px;height:1px;background:linear-gradient(90deg,transparent,#c4a265,transparent);margin:1.5rem auto}
+.b3 p{font-family:'Cormorant Garamond',serif;color:rgba(196,162,101,0.7);font-size:1.1rem;letter-spacing:0.3em;text-transform:uppercase;text-align:center;position:relative;z-index:2}
+.b3-orb{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(196,162,101,0.15) 0%,transparent 70%);animation:orbPulse 4s ease-in-out infinite}
+@keyframes orbPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+
+/* ============ BANNER 4: NEON CYBER ============ */
+.b4{background:#05070f}
+.b4-lines{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(0,255,200,0.03) 40px),repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(0,255,200,0.03) 40px)}
+.b4 h1{font-family:'Orbitron',monospace;font-size:clamp(2rem,6vw,7rem);font-weight:900;color:#00ffcc;text-shadow:0 0 20px #00ffcc,0 0 60px rgba(0,255,200,0.5);text-align:center;position:relative;z-index:2;letter-spacing:0.1em}
+.b4 .b4-sub{font-family:'Space Mono',monospace;color:#ff00aa;font-size:0.85rem;letter-spacing:0.3em;text-align:center;position:relative;z-index:2;margin-top:1rem;text-shadow:0 0 10px #ff00aa}
+.b4-bar{width:0;height:2px;background:linear-gradient(90deg,#00ffcc,#ff00aa);position:relative;z-index:2;margin:1.5rem auto}
+.b4-scan{position:absolute;width:100%;height:2px;background:linear-gradient(90deg,transparent,rgba(0,255,200,0.4),transparent);animation:scan 3s linear infinite;top:0}
+@keyframes scan{0%{top:0}100%{top:100%}}
+
+/* ============ BANNER 5: EDITORIAL MAGAZINE ============ */
+.b5{background:#fafaf7}
+.b5-content{display:grid;grid-template-columns:1fr 1fr;width:90%;max-width:1200px;gap:0;position:relative;z-index:2}
+.b5-left{border-right:1px solid #000;padding-right:4rem}
+.b5 h1{font-family:'Bodoni Moda',serif;font-size:clamp(3rem,6vw,7rem);font-weight:700;color:#111;line-height:0.95}
+.b5 h1 em{font-style:italic;color:#888}
+.b5-right{padding-left:4rem;display:flex;flex-direction:column;justify-content:flex-end}
+.b5 .issue{font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.3em;color:#888;text-transform:uppercase;margin-bottom:auto;padding-top:1rem}
+.b5 .desc{font-family:'Raleway',sans-serif;font-size:0.95rem;color:#444;line-height:1.8;max-width:300px}
+.b5 .cta{display:inline-block;margin-top:2rem;font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;border:1px solid #000;padding:10px 20px;color:#000;text-decoration:none}
+.b5-rule{width:60px;height:3px;background:#000;margin:1.5rem 0}
+
+/* ============ BANNER 6: DEEP SPACE ============ */
+.b6{background:#000010}
+.b6-stars{position:absolute;inset:0}
+.b6 h1{font-family:'Syne',sans-serif;font-size:clamp(3rem,7vw,8rem);font-weight:800;text-align:center;position:relative;z-index:2;color:#fff;letter-spacing:-0.03em}
+.b6 h1 span{background:linear-gradient(135deg,#667eea,#764ba2,#f64f59);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.b6 .coords{font-family:'Space Mono',monospace;font-size:0.7rem;color:rgba(255,255,255,0.3);letter-spacing:0.2em;text-align:center;position:relative;z-index:2;margin-top:1rem}
+.b6-ring{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,0.1)}
+
+/* ============ BANNER 7: TYPEWRITER CHAOS ============ */
+.b7{background:#1a0a00}
+.b7 h1{font-family:'Special Elite',cursive;font-size:clamp(2rem,5vw,6rem);color:#f0e6d3;position:relative;z-index:2;text-align:center;line-height:1.2}
+.b7-paper{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 29px,rgba(240,230,211,0.05) 30px)}
+.b7 .b7-typed{font-family:'Space Mono',monospace;font-size:1rem;color:#c4963a;border-right:2px solid #c4963a;white-space:nowrap;overflow:hidden;position:relative;z-index:2;margin-top:1.5rem}
+
+/* ============ BANNER 8: KINETIC GEOMETRY ============ */
+.b8{background:#f7f3ee}
+.b8-svg{position:absolute;inset:0;width:100%;height:100%}
+.b8 h1{font-family:'Unbounded',cursive;font-size:clamp(2rem,5vw,6rem);font-weight:900;color:#111;position:relative;z-index:2;text-align:center}
+.b8 p{font-family:'Outfit',sans-serif;font-size:1rem;color:#666;margin-top:1rem;letter-spacing:0.1em;position:relative;z-index:2;text-align:center}
+
+/* ============ BANNER 9: VAPOR DREAM ============ */
+.b9{background:#1a0533}
+.b9-grid{position:absolute;bottom:0;left:0;right:0;height:60%;background:linear-gradient(0deg,rgba(255,0,255,0.3) 0%,transparent 100%);transform:perspective(400px) rotateX(30deg);transform-origin:bottom;background-image:repeating-linear-gradient(90deg,rgba(255,0,255,0.3) 0,rgba(255,0,255,0.3) 1px,transparent 1px,transparent 60px),repeating-linear-gradient(0deg,rgba(255,0,255,0.3) 0,rgba(255,0,255,0.3) 1px,transparent 1px,transparent 60px)}
+.b9-sun{position:absolute;width:300px;height:150px;border-radius:150px 150px 0 0;background:linear-gradient(180deg,#ff6b35,#ff0080);top:35%;left:50%;transform:translateX(-50%);overflow:hidden}
+.b9-sun::before{content:'';position:absolute;bottom:0;left:0;right:0;height:100%;background:repeating-linear-gradient(0deg,#1a0533 0,#1a0533 8px,transparent 8px,transparent 18px,#1a0533 18px,#1a0533 22px,transparent 22px,transparent 35px)}
+.b9 h1{font-family:'Monoton',cursive;font-size:clamp(2.5rem,6vw,7rem);color:#ff6bff;text-shadow:0 0 20px #ff00ff,0 0 60px rgba(255,0,255,0.5);position:relative;z-index:2;text-align:center;letter-spacing:0.1em}
+.b9 p{font-family:'Orbitron',monospace;font-size:0.75rem;color:#ff9de2;letter-spacing:0.3em;position:relative;z-index:2;margin-top:1rem;text-align:center}
+.b9-stars{position:absolute;inset:0}
+
+/* ============ BANNER 10: SWISS GRID ============ */
+.b10{background:#fff}
+.b10-content{display:grid;grid-template-columns:80px 1fr;grid-template-rows:auto auto auto;gap:0;width:85%;max-width:1100px;border-top:3px solid #e63312;padding-top:2rem;position:relative;z-index:2}
+.b10-num{font-family:'Helvetica Neue','Arial Narrow',sans-serif;font-size:5rem;font-weight:700;color:#e63312;line-height:1;grid-row:1/3}
+.b10 h1{font-family:'Helvetica Neue','Arial Narrow',sans-serif;font-size:clamp(2.5rem,5vw,6rem);font-weight:700;color:#111;line-height:0.9;letter-spacing:-0.04em;grid-column:2}
+.b10 .b10-desc{font-family:'Helvetica Neue',sans-serif;font-size:0.85rem;color:#666;letter-spacing:0.02em;max-width:400px;line-height:1.6;grid-column:1/3;padding-top:1.5rem;border-top:1px solid #ddd;margin-top:1.5rem}
+
+/* ============ BANNERS 11-100: Abbreviated unique styles ============ */
+
+/* B11 - Ink Wash */
+.b11{background:#f9f5f0}
+.b11 h1{font-family:'Abril Fatface',cursive;font-size:clamp(3rem,8vw,10rem);color:#1a0a00;text-align:center;position:relative;z-index:2;line-height:0.9}
+.b11-ink{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(26,10,0,0.08) 0%,transparent 70%)}
+.b11 p{text-align:center;font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:#5a3a1a;position:relative;z-index:2;font-style:italic;margin-top:1rem}
+
+/* B12 - Electric Blue */
+.b12{background:#000819}
+.b12 h1{font-family:'Syne',sans-serif;font-size:clamp(3rem,7vw,9rem);font-weight:800;color:#0066ff;text-shadow:0 0 40px rgba(0,102,255,0.8);text-align:center;position:relative;z-index:2;letter-spacing:-0.05em}
+.b12-line{position:absolute;width:1px;height:100%;background:linear-gradient(180deg,transparent,#0066ff,transparent);opacity:0.3}
+.b12 p{text-align:center;font-family:'Space Mono',monospace;color:rgba(0,102,255,0.6);font-size:0.8rem;letter-spacing:0.3em;position:relative;z-index:2;margin-top:1.5rem}
+
+/* B13 - Rose Gold Luxury */
+.b13{background:#0d0808}
+.b13 h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,6vw,7.5rem);font-weight:700;font-style:italic;background:linear-gradient(135deg,#f7d4c0,#e8956d,#c4714f,#e8956d,#f7d4c0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-align:center;position:relative;z-index:2}
+.b13 p{text-align:center;font-family:'Raleway',sans-serif;color:rgba(247,212,192,0.5);font-size:0.85rem;letter-spacing:0.5em;text-transform:uppercase;position:relative;z-index:2;margin-top:2rem}
+.b13-circle{position:absolute;border-radius:50%;border:1px solid rgba(196,113,79,0.2)}
+
+/* B14 - Constructivist */
+.b14{background:#d4342a}
+.b14 h1{font-family:'Anton',sans-serif;font-size:clamp(3rem,9vw,12rem);color:#fff;text-align:center;position:relative;z-index:2;line-height:0.85;letter-spacing:-0.02em}
+.b14-bar{position:absolute;background:#000}
+.b14 p{text-align:center;font-family:'Space Mono',monospace;color:#fff;font-size:0.8rem;letter-spacing:0.4em;position:relative;z-index:2;margin-top:1.5rem;text-transform:uppercase}
+
+/* B15 - Frosted Glass */
+.b15{background:linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f64f59 100%)}
+.b15-card{background:rgba(255,255,255,0.1);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.2);border-radius:24px;padding:60px;text-align:center;position:relative;z-index:2;max-width:700px}
+.b15 h1{font-family:'Outfit',sans-serif;font-size:clamp(2.5rem,6vw,6rem);font-weight:700;color:#fff}
+.b15 p{font-family:'Outfit',sans-serif;color:rgba(255,255,255,0.7);margin-top:1rem;font-size:1.1rem}
+
+/* B16-100: Each gets unique styling in the JS-rendered content */
+
+/* More banners - abbreviated but unique */
+.b16{background:#0f0f0f}.b17{background:#fff8f0}.b18{background:#0a1628}.b19{background:#111}.b20{background:#fef9f0}
+.b21{background:#070d1a}.b22{background:#f0ece4}.b23{background:#0d0d0d}.b24{background:#1a1a2e}.b25{background:#f5f5f5}
+.b26{background:#000}.b27{background:#fff}.b28{background:#0a0e1a}.b29{background:#1a0000}.b30{background:#f0f4f0}
+.b31{background:#060615}.b32{background:#fff7ed}.b33{background:#0d1117}.b34{background:#1a1200}.b35{background:#fafafa}
+.b36{background:#0a0015}.b37{background:#f7f0e8}.b38{background:#001428}.b39{background:#0f0f0f}.b40{background:#fffbf5}
+.b41{background:#030811}.b42{background:#f5ede0}.b43{background:#080e1f}.b44{background:#1f0f00}.b45{background:#f0f5f0}
+.b46{background:#000}.b47{background:#fffef0}.b48{background:#06111e}.b49{background:#160010}.b50{background:#f4f4f0}
+.b51{background:#050510}.b52{background:#f8f4ee}.b53{background:#0a1520}.b54{background:#0d0500}.b55{background:#fcfcfc}
+.b56{background:#010812}.b57{background:#f5f0e6}.b58{background:#090f1e}.b59{background:#1a0a1a}.b60{background:#fafaf8}
+.b61{background:#02060f}.b62{background:#f0ece6}.b63{background:#0b1520}.b64{background:#180000}.b65{background:#f8f8f0}
+.b66{background:#000206}.b67{background:#efe9df}.b68{background:#040c18}.b69{background:#0e0020}.b70{background:#fefffa}
+.b71{background:#030810}.b72{background:#f4ede4}.b73{background:#080f1c}.b74{background:#1a1500}.b75{background:#f5f5f8}
+.b76{background:#020a16}.b77{background:#f0ebdf}.b78{background:#06101e}.b79{background:#1f0f15}.b80{background:#fafdf5}
+.b81{background:#010609}.b82{background:#f3eee7}.b83{background:#05111c}.b84{background:#130800}.b85{background:#f8f6f4}
+.b86{background:#000714}.b87{background:#f0eae0}.b88{background:#05101a}.b89{background:#1a001a}.b90{background:#fbfbf8}
+.b91{background:#010507}.b92{background:#f2ede5}.b93{background:#040d19}.b94{background:#0f0a00}.b95{background:#f6f4f2}
+.b96{background:#020913}.b97{background:#eee8de}.b98{background:#060f1b}.b99{background:#0a0015}.b100{background:#050505}
+
+.dynamic-banner h1{position:relative;z-index:2;text-align:center}
+.dynamic-banner p{position:relative;z-index:2;text-align:center}
+.dynamic-banner .cta-btn{position:relative;z-index:2;cursor:pointer}
+
+/* CTA BUTTONS */
+.btn-glass{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.3);color:#fff;padding:12px 32px;font-family:'Outfit',sans-serif;font-size:0.85rem;letter-spacing:0.15em;cursor:pointer;backdrop-filter:blur(10px);transition:all 0.3s;text-transform:uppercase;display:inline-block;margin-top:2rem}
+.btn-solid{background:#fff;color:#000;border:none;padding:12px 32px;font-family:'Space Mono',monospace;font-size:0.75rem;letter-spacing:0.2em;cursor:pointer;transition:all 0.3s;text-transform:uppercase;display:inline-block;margin-top:2rem}
+.btn-outline{background:transparent;color:#000;border:2px solid #000;padding:12px 32px;font-family:'Space Mono',monospace;font-size:0.75rem;letter-spacing:0.2em;cursor:pointer;transition:all 0.3s;text-transform:uppercase;display:inline-block;margin-top:2rem}
+.btn-neon{background:transparent;color:#00ffcc;border:1px solid #00ffcc;padding:12px 32px;font-family:'Orbitron',monospace;font-size:0.75rem;letter-spacing:0.2em;cursor:pointer;text-shadow:0 0 10px #00ffcc;box-shadow:0 0 10px rgba(0,255,200,0.2);transition:all 0.3s;text-transform:uppercase;display:inline-block;margin-top:2rem}
+
+/* SHARED ANIMATION CLASSES */
+.reveal-up{opacity:0;transform:translateY(60px)}
+.reveal-left{opacity:0;transform:translateX(-80px)}
+.reveal-right{opacity:0;transform:translateX(80px)}
+.reveal-scale{opacity:0;transform:scale(0.7)}
+.reveal-fade{opacity:0}
+.clip-left{clip-path:inset(0 100% 0 0)}
+
+/* PARTICLE CONTAINER */
+.particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.particle{position:absolute;border-radius:50%;pointer-events:none}
+
+/* BANNER WRAPPER */
+.banners-wrapper{display:flex;flex-direction:column}
+</style>
+</head>
+<body>
+
+<!-- SLIDER NAVIGATION -->
+<nav class="slider-nav" id="sliderNav"></nav>
+<div class="slider-counter" id="slideCounter">01 / 100</div>
+<div class="nav-arrows">
+  <button class="nav-btn" id="prevBtn">↑</button>
+  <button class="nav-btn" id="nextBtn">↓</button>
+</div>
+
+<div class="banners-wrapper" id="bannersWrapper">
+
+<!-- ===== BANNER 1: MAGNETIC AURORA ===== -->
+<section class="banner b1" data-index="0">
+  <canvas class="b1-canvas" id="auroraCanvas"></canvas>
+  <div class="b1-content">
+    <h1 class="reveal-up">AURORA</h1>
+    <p class="reveal-up">EXPERIENCE THE LIGHT BEYOND</p>
+    <button class="btn-glass reveal-up">Explore Now</button>
+  </div>
+</section>
+
+<!-- ===== BANNER 2: BRUTALIST GRID ===== -->
+<section class="banner b2" data-index="1">
+  <div class="b2-grid" id="b2Grid"></div>
+  <div class="b2-content reveal-left">
+    <h1>BREAK<span>FREE</span></h1>
+    <div class="b2-tag reveal-up">EST. 2024 — COLLECTION 01</div>
+  </div>
+</section>
+
+<!-- ===== BANNER 3: LIQUID GOLD ===== -->
+<section class="banner b3" data-index="2">
+  <div class="b3-bg"></div>
+  <div class="b3-orb"></div>
+  <div style="position:relative;z-index:2;text-align:center">
+    <h1 class="reveal-scale">Aurum</h1>
+    <div class="b3-line"></div>
+    <p class="reveal-fade">THE ESSENCE OF LUXURY</p>
+    <button class="btn-glass reveal-up">Discover</button>
+  </div>
+</section>
+
+<!-- ===== BANNER 4: NEON CYBER ===== -->
+<section class="banner b4" data-index="3">
+  <div class="b4-lines"></div>
+  <div class="b4-scan"></div>
+  <div style="position:relative;z-index:2;text-align:center">
+    <h1 class="clip-left">CYBER//NEXUS</h1>
+    <div class="b4-sub reveal-fade">INITIALIZE PROTOCOL 4.0</div>
+    <div class="b4-bar" id="b4Bar"></div>
+    <button class="btn-neon reveal-up">CONNECT</button>
+  </div>
+</section>
+
+<!-- ===== BANNER 5: EDITORIAL MAGAZINE ===== -->
+<section class="banner b5" data-index="4">
+  <div class="b5-content">
+    <div class="b5-left">
+      <h1 class="reveal-up">The<br><em>Art</em><br>of Now</h1>
+      <div class="b5-rule reveal-up"></div>
+    </div>
+    <div class="b5-right">
+      <div class="issue reveal-fade">VOLUME XII / ISSUE 04</div>
+      <p class="desc reveal-up">Where culture, design, and technology converge in a singular exploration of contemporary aesthetics and modern living.</p>
+      <a href="#" class="cta reveal-up">READ MORE →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BANNER 6: DEEP SPACE ===== -->
+<section class="banner b6" data-index="5">
+  <canvas id="starsCanvas" class="b6-stars"></canvas>
+  <div style="position:relative;z-index:2;text-align:center">
+    <h1 class="reveal-scale">BEYOND <span>INFINITY</span></h1>
+    <div class="coords reveal-fade">RA 05h 34m 32s / DEC +22° 00′ 52″</div>
+    <button class="btn-glass reveal-up">Launch Mission</button>
+  </div>
+</section>
+
+<!-- ===== BANNER 7: VAPOR DREAM ===== -->
+<section class="banner b9" data-index="6">
+  <div class="b9-stars" id="b9Stars"></div>
+  <div class="b9-sun"></div>
+  <div class="b9-grid"></div>
+  <div style="position:relative;z-index:3;text-align:center">
+    <h1 class="reveal-scale">RETROWAVE</h1>
+    <p class="b9 reveal-fade" style="font-family:'Orbitron',monospace;font-size:0.75rem;color:#ff9de2;letter-spacing:0.3em;margin-top:1rem">DRIVE INTO THE FUTURE</p>
+    <button class="btn-glass reveal-up" style="border-color:#ff00ff;color:#ff6bff;text-shadow:0 0 10px #ff00ff">ENTER</button>
+  </div>
+</section>
+
+<!-- ===== BANNER 8: SWISS GRID ===== -->
+<section class="banner b10" data-index="7">
+  <div class="b10-content">
+    <div class="b10-num reveal-left">07</div>
+    <h1 class="reveal-up">TYPOGRAPHIC<br>SYSTEM</h1>
+    <div class="b10-desc reveal-fade">A rigorous grid-based approach to communication design. Every element measured. Every space intentional.</div>
+  </div>
+</section>
+
+<!-- ===== BANNER 9: INK WASH ===== -->
+<section class="banner b11" data-index="8">
+  <div class="b11-ink"></div>
+  <canvas id="inkCanvas" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.15"></canvas>
+  <div style="position:relative;z-index:2;text-align:center">
+    <h1 class="reveal-up">Sumi-e</h1>
+    <p class="reveal-fade">The art of seeing with the soul</p>
+    <button class="btn-outline reveal-up">View Gallery</button>
+  </div>
+</section>
+
+<!-- ===== BANNER 10: ELECTRIC STORM ===== -->
+<section class="banner b12" data-index="9">
+  <div class="b12-line" style="left:20%"></div>
+  <div class="b12-line" style="left:50%;opacity:0.15"></div>
+  <div class="b12-line" style="left:80%;opacity:0.1"></div>
+  <div style="position:relative;z-index:2;text-align:center">
+    <h1 class="reveal-scale">VOLTAGE</h1>
+    <p class="reveal-fade">POWER WITHOUT LIMITS</p>
+    <button class="btn-glass reveal-up" style="border-color:#0066ff;color:#0066ff">CHARGE UP</button>
+  </div>
+</section>
+
+</div><!-- end banners-wrapper - remaining 90 banners generated by JS -->
+
+<script>
+gsap.registerPlugin(ScrollTrigger, TextPlugin);
+
+// ============ GENERATE BANNERS 11-100 ============
+const bannerData = [
+  {idx:10,cls:'b13',dark:true,font:"'Playfair Display',serif",size:'clamp(3rem,6vw,7.5rem)',weight:700,italic:true,
+   text:"Rose",sub:"CURATED LUXURY COLLECTION",btn:"btn-glass",btnTxt:"Shop Collection",
+   color:"linear-gradient(135deg,#f7d4c0,#e8956d,#c4714f,#e8956d,#f7d4c0)",grad:true,anim:"circles"},
+  {idx:11,cls:'b14',dark:false,font:"'Anton',sans-serif",size:'clamp(3rem,10vw,13rem)',weight:400,italic:false,
+   text:"POWER",sub:"NOTHING CAN STOP YOU",btn:"btn-solid",btnTxt:"Start Now",
+   color:"#fff",grad:false,anim:"bars",bg:"#d4342a",txtClr:"#fff"},
+  {idx:12,cls:'b15',dark:true,font:"'Outfit',sans-serif",size:'clamp(2.5rem,6vw,6rem)',weight:700,
+   text:"Clarity",sub:"See everything in a new light",btn:"btn-glass",btnTxt:"Get Started",
+   color:"#fff",grad:false,anim:"frosted",bg:"linear-gradient(135deg,#667eea,#764ba2,#f64f59)"},
+  {idx:13,dark:true,font:"'Bebas Neue',cursive",size:'clamp(4rem,10vw,12rem)',weight:400,
+   text:"MOTION",sub:"IN PERPETUAL MOVEMENT",btn:"btn-glass",btnTxt:"Watch Reel",
+   color:"#fff",grad:false,anim:"wave",bg:"#030303"},
+  {idx:14,dark:false,font:"'Cormorant Garamond',serif",size:'clamp(3rem,6vw,7rem)',weight:600,italic:true,
+   text:"Maison",sub:"HAUTE COUTURE — SS 2024",btn:"btn-outline",btnTxt:"Explore",
+   color:"#1a0a00",grad:false,anim:"luxury",bg:"#f5ede0"},
+  {idx:15,dark:true,font:"'Orbitron',monospace",size:'clamp(2rem,5vw,6rem)',weight:900,
+   text:"LAUNCH",sub:"T-MINUS ZERO",btn:"btn-neon",btnTxt:"IGNITE",
+   color:"#ff4500",grad:false,anim:"countdown",bg:"#000"},
+  {idx:16,dark:false,font:"'Unbounded',cursive",size:'clamp(2rem,5vw,5.5rem)',weight:900,
+   text:"BOLD",sub:"Make your statement",btn:"btn-solid",btnTxt:"Create",
+   color:"#000",grad:false,anim:"split",bg:"#f0f0f0"},
+  {idx:17,dark:true,font:"'Poiret One',cursive",size:'clamp(3rem,7vw,9rem)',weight:400,
+   text:"Lumière",sub:"PARIS — MILANO — TOKYO",btn:"btn-glass",btnTxt:"Enter",
+   color:"#ffd700",grad:false,anim:"glow",bg:"#0a0800"},
+  {idx:18,dark:true,font:"'Syne',sans-serif",size:'clamp(2.5rem,6vw,7rem)',weight:800,
+   text:"DATA∞FLOW",sub:"Real-time Intelligence",btn:"btn-neon",btnTxt:"CONNECT API",
+   color:"#00ff88",grad:false,anim:"matrix",bg:"#001a0d"},
+  {idx:19,dark:false,font:"'Abril Fatface',cursive",size:'clamp(3rem,8vw,10rem)',weight:400,
+   text:"Retro",sub:"Good things come back around",btn:"btn-outline",btnTxt:"Discover",
+   color:"#ff6b35",grad:false,anim:"retro",bg:"#fef9eb"},
+  {idx:20,dark:true,font:"'Josefin Sans',sans-serif",size:'clamp(2.5rem,6vw,7rem)',weight:700,
+   text:"MINIMAL",sub:"Less is more. Always.",btn:"btn-glass",btnTxt:"View",
+   color:"#fff",grad:false,anim:"minimal",bg:"#111"},
+  {idx:21,dark:true,font:"'Raleway',sans-serif",size:'clamp(3rem,6vw,7rem)',weight:900,
+   text:"Nebula",sub:"DEEP SPACE COLLECTION 2024",btn:"btn-glass",btnTxt:"Explore",
+   color:"#c084fc",grad:false,anim:"nebula",bg:"#050014"},
+  {idx:22,dark:false,font:"'DM Serif Display',serif",size:'clamp(3rem,7vw,9rem)',weight:400,italic:true,
+   text:"Verdure",sub:"Nature-Inspired Design",btn:"btn-outline",btnTxt:"Grow With Us",
+   color:"#1a4a1a",grad:false,anim:"nature",bg:"#f0f7ee"},
+  {idx:23,dark:true,font:"'Exo 2',sans-serif",size:'clamp(2.5rem,6vw,7.5rem)',weight:900,italic:true,
+   text:"HYPER DRIVE",sub:"Zero to Infinity",btn:"btn-neon",btnTxt:"ACCELERATE",
+   color:"#00d4ff",grad:false,anim:"speed",bg:"#000510"},
+  {idx:24,dark:false,font:"'Cinzel',serif",size:'clamp(2.5rem,5.5vw,6.5rem)',weight:700,
+   text:"IMPERIUM",sub:"Power • Legacy • Vision",btn:"btn-solid",btnTxt:"Enter",
+   color:"#4a3000",grad:false,anim:"imperial",bg:"#f8f0dc"},
+  {idx:25,dark:true,font:"'Monoton',cursive",size:'clamp(2rem,5vw,5.5rem)',weight:400,
+   text:"CIRCUIT",sub:"SYSTEM ONLINE",btn:"btn-neon",btnTxt:"EXECUTE",
+   color:"#00ffaa",grad:false,anim:"circuit",bg:"#001a0a"},
+  {idx:26,dark:false,font:"'Bodoni Moda',serif",size:'clamp(3rem,7vw,8rem)',weight:700,italic:true,
+   text:"Vogue",sub:"THE DEFINITIVE TASTE",btn:"btn-solid",btnTxt:"Subscribe",
+   color:"#111",grad:false,anim:"magazine",bg:"#fff"},
+  {idx:27,dark:true,font:"'Bebas Neue',cursive",size:'clamp(4rem,10vw,13rem)',weight:400,
+   text:"IGNITE",sub:"YOUR POTENTIAL IS LIMITLESS",btn:"btn-glass",btnTxt:"Begin",
+   color:"#ff4000",grad:false,anim:"fire",bg:"#0d0400"},
+  {idx:28,dark:false,font:"'Syne',sans-serif",size:'clamp(2.5rem,6vw,7.5rem)',weight:800,
+   text:"Studio",sub:"Creative Direction & Design",btn:"btn-outline",btnTxt:"Our Work",
+   color:"#111",grad:false,anim:"studio",bg:"#f5f5f5"},
+  {idx:29,dark:true,font:"'Playfair Display',serif",size:'clamp(3rem,6vw,7rem)',weight:900,
+   text:"Midnight",sub:"WHERE DARKNESS BLOOMS",btn:"btn-glass",btnTxt:"Experience",
+   color:"#e8c4ff",grad:false,anim:"midnight",bg:"#050008"},
+  {idx:30,dark:false,font:"'Righteous',cursive",size:'clamp(3rem,7vw,9rem)',weight:400,
+   text:"FUTURE",sub:"Building Tomorrow Today",btn:"btn-solid",btnTxt:"Join Us",
+   color:"#0055ff",grad:false,anim:"future",bg:"#f0f4ff"},
+  {idx:31,dark:true,font:"'Cormorant Garamond',serif",size:'clamp(3rem,7vw,8.5rem)',weight:300,italic:true,
+   text:"Elegance",sub:"Timeless by design",btn:"btn-glass",btnTxt:"Discover",
+   color:"#d4af37",grad:false,anim:"elegance",bg:"#0a080a"},
+  {idx:32,dark:false,font:"'Anton',sans-serif",size:'clamp(3rem,8vw,11rem)',weight:400,
+   text:"HUSTLE",sub:"Every second counts",btn:"btn-solid",btnTxt:"Start Today",
+   color:"#ff3300",grad:false,anim:"hustle",bg:"#fffbf5"},
+  {idx:33,dark:true,font:"'Orbitron',monospace",size:'clamp(2rem,5vw,5.5rem)',weight:700,
+   text:"AI::CORE",sub:"MACHINE INTELLIGENCE LAYER",btn:"btn-neon",btnTxt:"INITIALIZE",
+   color:"#7c3aed",grad:false,anim:"ai",bg:"#070010"},
+  {idx:34,dark:false,font:"'Unbounded',cursive",size:'clamp(2rem,5vw,6rem)',weight:300,
+   text:"Nuance",sub:"In every detail, a world",btn:"btn-outline",btnTxt:"Explore",
+   color:"#3d2b00",grad:false,anim:"detail",bg:"#faf5e4"},
+  {idx:35,dark:true,font:"'Syne',sans-serif",size:'clamp(3rem,7vw,9rem)',weight:800,
+   text:"SPECTRUM",sub:"Every color tells a story",btn:"btn-glass",btnTxt:"Discover",
+   color:"#fff",grad:false,anim:"spectrum",bg:"#000"},
+  {idx:36,dark:false,font:"'DM Serif Display',serif",size:'clamp(2.5rem,6vw,7rem)',weight:400,
+   text:"Heritage",sub:"Est. 1892 — Crafted with pride",btn:"btn-outline",btnTxt:"Our Story",
+   color:"#2a1800",grad:false,anim:"heritage",bg:"#f7efe0"},
+  {idx:37,dark:true,font:"'Josefin Sans',sans-serif",size:'clamp(2.5rem,6vw,7rem)',weight:700,
+   text:"SHADOW",sub:"EMBRACE THE DARKNESS",btn:"btn-glass",btnTxt:"Descend",
+   color:"#888",grad:false,anim:"shadow",bg:"#0a0a0a"},
+  {idx:38,dark:true,font:"'Raleway',sans-serif",size:'clamp(3rem,7vw,9rem)',weight:900,
+   text:"PRISM",sub:"REFRACT YOUR REALITY",btn:"btn-glass",btnTxt:"Refract",
+   color:"#fff",grad:false,anim:"prism",bg:"#00010f"},
+  {idx:39,dark:false,font:"'Cinzel',serif",size:'clamp(2.5rem,5.5vw,6.5rem)',weight:400,
+   text:"ARCANE",sub:"Ancient wisdom for modern minds",btn:"btn-solid",btnTxt:"Unlock",
+   color:"#2a1500",grad:false,anim:"arcane",bg:"#f5ebe0"},
+  {idx:40,dark:true,font:"'Bebas Neue',cursive",size:'clamp(4rem,10vw,14rem)',weight:400,
+   text:"FLUX",sub:"CONSTANT CHANGE IS THE ONLY CONSTANT",btn:"btn-glass",btnTxt:"Flow",
+   color:"#fff",grad:false,anim:"flux",bg:"#080808"},
+  // Continue batch 41-100
+  ...Array.from({length:60},(_,i)=>{
+    const palettes=[
+      {dark:true,bg:"#020c18",col:"#38bdf8",anim:"pulse"},
+      {dark:false,bg:"#fffbf5",col:"#d97706",anim:"warm"},
+      {dark:true,bg:"#0f001a",col:"#c084fc",anim:"glow2"},
+      {dark:false,bg:"#f0f9f0",col:"#16a34a",anim:"leaf"},
+      {dark:true,bg:"#100010",col:"#f472b6",anim:"pink"},
+      {dark:false,bg:"#fff5f5",col:"#dc2626",anim:"red"},
+      {dark:true,bg:"#001520",col:"#22d3ee",anim:"ocean"},
+      {dark:false,bg:"#fafafa",col:"#6b7280",anim:"mono"},
+      {dark:true,bg:"#0a0a00",col:"#eab308",anim:"gold"},
+      {dark:false,bg:"#f5f0ff",col:"#7c3aed",anim:"violet"},
+    ];
+    const words=["NEXUS","APEX","ZENITH","VECTOR","AXIOM","CIPHER","FLUX","NOVA","ORBIT","PRAXIS","QUASAR","RADIX","SIGMA","TELOS","ULTRA","VERTEX","AXIOM","BLAZE","COSMOS","DELTA","ECHO","FORGE","GLIDE","HALO","IRIS"];
+    const fonts=["'Bebas Neue',cursive","'Orbitron',monospace","'Syne',sans-serif","'Playfair Display',serif","'Anton',sans-serif","'Cinzel',serif","'Unbounded',cursive","'Raleway',sans-serif","'Josefin Sans',sans-serif","'Cormorant Garamond',serif"];
+    const subs=["Where vision meets execution","The future is being written","Redefine what's possible","Excellence in every pixel","Move fast. Stay bold.","Crafted for those who lead","Tomorrow starts today","Design that speaks volumes","Push beyond the boundaries","Form follows function follows feeling"];
+    const p=palettes[i%10];
+    return {idx:41+i,dark:p.dark,font:fonts[i%10],size:'clamp(2.5rem,6vw,8rem)',weight:i%3===0?400:i%3===1?700:900,
+      italic:i%5===0,text:words[i%25],sub:subs[i%10],btn:p.dark?"btn-glass":"btn-outline",btnTxt:"Explore",
+      color:p.col,grad:false,anim:p.anim,bg:p.bg};
+  })
+];
+
+const wrapper = document.getElementById('bannersWrapper');
+bannerData.forEach(d => {
+  const sec = document.createElement('section');
+  sec.className = `banner dynamic-banner`;
+  sec.dataset.index = d.idx;
+  const bgStyle = d.bg.startsWith('linear') ? `background:${d.bg}` : `background:${d.bg}`;
+  sec.style.cssText = bgStyle;
+  const h1Style = `font-family:${d.font};font-size:${d.size};font-weight:${d.weight||700};color:${d.color};${d.italic?'font-style:italic;':''}${d.grad?'background:'+d.color+';-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;':''}`;
+  sec.innerHTML = `
+    <div class="particles" id="particles${d.idx}"></div>
+    <div style="position:relative;z-index:2;text-align:center;padding:2rem">
+      <h1 class="reveal-up" style="${h1Style}">${d.text}</h1>
+      <p class="reveal-fade" style="margin-top:1rem;font-family:'Outfit',sans-serif;letter-spacing:0.2em;font-size:0.85rem;color:${d.dark?'rgba(255,255,255,0.5)':'rgba(0,0,0,0.5)'};text-transform:uppercase">${d.sub}</p>
+      <div class="reveal-up" style="margin-top:2rem">
+        <button class="${d.btn}" style="${!d.dark?'color:#111;border-color:#111;':''}">${d.btnTxt}</button>
+      </div>
+    </div>`;
+  wrapper.appendChild(sec);
+});
+
+// ============ SLIDER LOGIC ============
+const allBanners = document.querySelectorAll('.banner');
+const nav = document.getElementById('sliderNav');
+const counter = document.getElementById('slideCounter');
+let current = 0;
+let isScrolling = false;
+
+allBanners.forEach((b,i) => {
+  const dot = document.createElement('div');
+  dot.className = 'slider-dot' + (i===0?' active':'');
+  if(i%10===0||i===0) dot.style.height='14px';
+  dot.onclick = () => goTo(i);
+  nav.appendChild(dot);
+});
+
+function updateNav(idx) {
+  document.querySelectorAll('.slider-dot').forEach((d,i) => d.classList.toggle('active', i===idx));
+  counter.textContent = String(idx+1).padStart(2,'0') + ' / ' + String(allBanners.length).padStart(3,'0');
+}
+
+function goTo(idx) {
+  if(idx < 0 || idx >= allBanners.length || isScrolling) return;
+  isScrolling = true;
+  current = idx;
+  allBanners[idx].scrollIntoView({behavior:'smooth'});
+  updateNav(idx);
+  setTimeout(() => isScrolling = false, 800);
+}
+
+document.getElementById('nextBtn').onclick = () => goTo(current+1);
+document.getElementById('prevBtn').onclick = () => goTo(current-1);
+
+// Keyboard navigation
+document.addEventListener('keydown', e => {
+  if(e.key==='ArrowDown'||e.key==='PageDown') goTo(current+1);
+  if(e.key==='ArrowUp'||e.key==='PageUp') goTo(current-1);
+});
+
+// Scroll detection
+window.addEventListener('scroll', () => {
+  allBanners.forEach((b,i) => {
+    const rect = b.getBoundingClientRect();
+    if(rect.top <= window.innerHeight/2 && rect.bottom >= window.innerHeight/2) {
+      current = i; updateNav(i);
+    }
+  });
+},{passive:true});
+
+// Wheel event for snapping
+let wheelTimeout;
+window.addEventListener('wheel', e => {
+  clearTimeout(wheelTimeout);
+  wheelTimeout = setTimeout(() => {
+    if(e.deltaY > 0) goTo(current+1);
+    else goTo(current-1);
+  }, 50);
+},{passive:true});
+
+// ============ AURORA CANVAS (Banner 1) ============
+(function() {
+  const c = document.getElementById('auroraCanvas');
+  if(!c) return;
+  const ctx = c.getContext('2d');
+  let t = 0;
+  function resize() { c.width=window.innerWidth; c.height=window.innerHeight; }
+  resize();
+  window.addEventListener('resize',resize);
+  function draw() {
+    ctx.clearRect(0,0,c.width,c.height);
+    for(let i=0;i<5;i++) {
+      const y = c.height*0.4 + Math.sin(t*0.5+i*1.2)*80;
+      const grad = ctx.createLinearGradient(0,y-100,0,y+100);
+      const colors = ['rgba(168,237,234,','rgba(254,214,227,','rgba(130,200,255,','rgba(200,150,255,','rgba(100,255,200,'];
+      grad.addColorStop(0,'transparent');
+      grad.addColorStop(0.5, colors[i]+'0.3)');
+      grad.addColorStop(1,'transparent');
+      ctx.beginPath();
+      ctx.moveTo(0,y);
+      for(let x=0;x<c.width;x+=5) {
+        const wave = Math.sin(x*0.008+t*0.3+i)*40 + Math.sin(x*0.015+t*0.5+i*2)*20;
+        ctx.lineTo(x, y+wave);
+      }
+      ctx.lineTo(c.width,c.height); ctx.lineTo(0,c.height);
+      ctx.fillStyle=grad; ctx.fill();
+    }
+    t+=0.01;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ============ STARS CANVAS (Banner 6) ============
+(function() {
+  const c = document.getElementById('starsCanvas');
+  if(!c) return;
+  const ctx = c.getContext('2d');
+  c.width=window.innerWidth; c.height=window.innerHeight;
+  const stars = Array.from({length:200},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2,op:Math.random(),speed:Math.random()*0.005+0.002}));
+  function draw() {
+    ctx.clearRect(0,0,c.width,c.height);
+    stars.forEach(s => {
+      s.op += s.speed;
+      if(s.op>1){s.op=0;}
+      ctx.beginPath();
+      ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(255,255,255,${s.op})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ============ B2 GRID CELLS ============
+const b2Grid = document.getElementById('b2Grid');
+if(b2Grid) {
+  for(let i=0;i<48;i++) { const d=document.createElement('div'); d.className='b2-cell'; b2Grid.appendChild(d); }
+}
+
+// ============ GSAP ANIMATIONS ============
+ScrollTrigger.defaults({toggleActions:"play none none reverse"});
+
+// Generic reveal for all banners
+allBanners.forEach((banner, idx) => {
+  const revealEls = banner.querySelectorAll('.reveal-up');
+  const revealFades = banner.querySelectorAll('.reveal-fade');
+  const revealScales = banner.querySelectorAll('.reveal-scale');
+  const revealLefts = banner.querySelectorAll('.reveal-left');
+  const clips = banner.querySelectorAll('.clip-left');
+
+  const tl = gsap.timeline({
+    scrollTrigger: { trigger: banner, start:"top 80%", end:"bottom 20%", toggleActions:"play none none reverse" }
+  });
+
+  if(revealEls.length) tl.to(revealEls, {opacity:1, y:0, duration:0.8, ease:"power4.out", stagger:0.15}, 0);
+  if(revealFades.length) tl.to(revealFades, {opacity:1, duration:0.6, ease:"power2.out", stagger:0.1}, 0.3);
+  if(revealScales.length) tl.to(revealScales, {opacity:1, scale:1, duration:1, ease:"elastic.out(1,0.5)", stagger:0.2}, 0);
+  if(revealLefts.length) tl.to(revealLefts, {opacity:1, x:0, duration:0.9, ease:"power4.out", stagger:0.15}, 0);
+  if(clips.length) tl.to(clips, {clipPath:"inset(0 0% 0 0)", duration:1.2, ease:"power4.inOut", stagger:0.2}, 0);
+});
+
+// B2: Grid cell animation
+gsap.to('.b2-cell', {
+  opacity: 1, duration: 0.1, ease:"power1.out",
+  stagger: { amount: 0.8, from:"random", grid:"auto" },
+  scrollTrigger: { trigger:'.b2', start:"top 80%" }
+});
+
+// B4: Bar animation
+gsap.to('#b4Bar', {
+  width:'300px', duration:1.2, ease:"power4.inOut",
+  scrollTrigger: { trigger:'.b4', start:"top 80%" }
+});
+
+// Particle generators for dynamic banners
+function createParticles(containerId, count, dark) {
+  const container = document.getElementById(containerId);
+  if(!container) return;
+  for(let i=0;i<count;i++) {
+    const p = document.createElement('div');
+    p.className='particle';
+    const size = Math.random()*4+1;
+    p.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;background:${dark?'rgba(255,255,255,'+Math.random()*0.3+')':'rgba(0,0,0,'+Math.random()*0.1+')'};animation:float${Math.random()>0.5?'A':'B'} ${Math.random()*4+3}s ease-in-out infinite;animation-delay:${Math.random()*3}s`;
+    container.appendChild(p);
+  }
+}
+
+bannerData.forEach(d => createParticles(`particles${d.idx}`, 15, d.dark));
+
+// Add float keyframes
+const style = document.createElement('style');
+style.textContent = `
+@keyframes floatA{0%,100%{transform:translateY(0) scale(1);opacity:0.3}50%{transform:translateY(-30px) scale(1.2);opacity:0.8}}
+@keyframes floatB{0%,100%{transform:translateY(0) translateX(0);opacity:0.2}50%{transform:translateY(20px) translateX(20px);opacity:0.6}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+`;
+document.head.appendChild(style);
+
+// Banner-specific GSAP effects
+// B1 - floating particles via gsap
+gsap.to('.b1-content h1', {
+  backgroundPosition:"200% center", duration:4, ease:"linear", repeat:-1,
+  scrollTrigger:{trigger:'.b1',start:"top 80%"}
+});
+
+// B3 - rotating orb
+gsap.to('.b3-orb', {
+  rotation:360, duration:20, ease:"linear", repeat:-1,
+  scrollTrigger:{trigger:'.b3',start:"top 80%"}
+});
+
+// B3 - circles
+gsap.fromTo('.b3 .b3-line', {scaleX:0},{scaleX:1,duration:1,ease:"power4.inOut",
+  scrollTrigger:{trigger:'.b3',start:"top 80%"}
+});
+
+// B4 - glitch effect on headline
+gsap.to('.b4 h1', {
+  x: () => Math.random()*6-3, repeat:-1, duration:0.08, ease:"none", yoyo:true,
+  repeatDelay:3,
+  scrollTrigger:{trigger:'.b4',start:"top 80%"}
+});
+
+// B5 - line reveal
+gsap.fromTo('.b5-rule', {scaleX:0},{scaleX:1,transformOrigin:'left center',duration:1,ease:"power4.inOut",
+  scrollTrigger:{trigger:'.b5',start:"top 80%",delay:0.5}
+});
+
+// B6 - rings pulsing
+const b6 = document.querySelector('.b6');
+if(b6) {
+  for(let i=0;i<4;i++) {
+    const ring = document.createElement('div');
+    ring.className='b6-ring';
+    const size = 200 + i*120;
+    ring.style.cssText=`width:${size}px;height:${size}px;top:50%;left:50%;transform:translate(-50%,-50%)`;
+    b6.appendChild(ring);
+    gsap.to(ring, {opacity:[0.15,0,0.15], scale:[1,1.5,1], duration:3+i, repeat:-1, ease:"sine.inOut", delay:i*0.7,
+      scrollTrigger:{trigger:'.b6',start:"top 80%"}
+    });
+  }
+}
+
+// B13 - circles
+const b13 = document.querySelector('.b13');
+if(b13) {
+  for(let i=0;i<3;i++) {
+    const circ = document.createElement('div');
+    circ.className='b13-circle';
+    const size = 200+i*200;
+    circ.style.cssText=`width:${size}px;height:${size}px;top:50%;left:50%;transform:translate(-50%,-50%)`;
+    b13.appendChild(circ);
+    gsap.to(circ, {rotation:360*(i%2?1:-1), duration:15+i*5, ease:"linear", repeat:-1,
+      scrollTrigger:{trigger:'.b13',start:"top 80%"}
+    });
+  }
+}
+
+// Staggered headline letter split for select banners
+function splitAndAnimate(selector, scrollTrigger) {
+  const el = document.querySelector(selector);
+  if(!el) return;
+  const text = el.textContent;
+  el.innerHTML = text.split('').map(c => c===' '?'<span style="display:inline-block;width:0.3em"> </span>':`<span style="display:inline-block">${c}</span>`).join('');
+  gsap.fromTo(el.querySelectorAll('span'),
+    {y:100, opacity:0, rotateX:-90},
+    {y:0, opacity:1, rotateX:0, duration:0.6, ease:"back.out(1.7)", stagger:0.04,
+    scrollTrigger: {trigger: el, start:"top 85%"}}
+  );
+}
+
+splitAndAnimate('.b2 h1');
+splitAndAnimate('.b4 h1');
+splitAndAnimate('.b14 h1', '.b14');
+
+// Continuous marquee for banner with class b35-type
+allBanners.forEach((b,i) => {
+  if(i % 8 === 5) {
+    const marquee = document.createElement('div');
+    marquee.style.cssText='position:absolute;bottom:0;left:0;right:0;overflow:hidden;height:36px;z-index:3;border-top:1px solid rgba(255,255,255,0.1);display:flex;align-items:center';
+    const track = document.createElement('div');
+    const word = b.querySelector('h1')?.textContent || 'PREMIUM';
+    track.style.cssText='display:flex;gap:3rem;white-space:nowrap;font-family:Space Mono,monospace;font-size:11px;letter-spacing:0.3em;opacity:0.4;color:inherit';
+    track.innerHTML = Array(20).fill(`★ ${word.toUpperCase()}`).join(' ');
+    marquee.appendChild(track);
+    b.appendChild(marquee);
+    gsap.to(track, {x:"-50%", duration:15, ease:"linear", repeat:-1});
+  }
+});
+
+// 3D card tilt on hover for every 5th banner
+allBanners.forEach((b,i) => {
+  if(i%5===0) {
+    b.addEventListener('mousemove', e => {
+      const r = b.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      gsap.to(b.querySelector('h1'), {rotateY:x*15, rotateX:-y*10, transformPerspective:600, duration:0.4, ease:"power2.out"});
+    });
+    b.addEventListener('mouseleave', () => {
+      gsap.to(b.querySelector('h1'), {rotateY:0, rotateX:0, duration:0.6, ease:"power2.out"});
+    });
+  }
+});
+
+// Scale in animation for buttons on hover
+document.querySelectorAll('.btn-glass,.btn-solid,.btn-outline,.btn-neon').forEach(btn => {
+  btn.addEventListener('mouseenter', () => gsap.to(btn, {scale:1.05, duration:0.2}));
+  btn.addEventListener('mouseleave', () => gsap.to(btn, {scale:1, duration:0.2}));
+});
+
+// Continuous floating animation for dynamic banner headings
+bannerData.forEach(d => {
+  const sec = document.querySelector(`[data-index="${d.idx}"]`);
+  if(!sec) return;
+  const h = sec.querySelector('h1');
+  if(h) gsap.to(h, {y: Math.random()*20-10, duration: 3+Math.random()*2, ease:"sine.inOut", repeat:-1, yoyo:true, delay:Math.random()*2});
+});
+
+// Rotating text reveal for every 7th banner
+allBanners.forEach((b,i) => {
+  if(i%7===3) {
+    const h = b.querySelector('h1');
+    if(h) {
+      gsap.fromTo(h, {scale:2, opacity:0, filter:"blur(30px)"}, {scale:1, opacity:1, filter:"blur(0px)", duration:1.5, ease:"power4.out",
+        scrollTrigger:{trigger:b, start:"top 80%"}
+      });
+    }
+  }
+});
+
+// Color cycle on specific banners
+const colorBanners = [35, 38, 45, 52, 60, 70, 80, 90];
+colorBanners.forEach(idx => {
+  const b = document.querySelector(`[data-index="${idx}"]`);
+  if(!b) return;
+  const h = b.querySelector('h1');
+  if(!h) return;
+  const colors = ["#ff6b6b","#ffd93d","#6bcb77","#4d96ff","#ff6bff","#00e5ff"];
+  let ci = 0;
+  setInterval(() => {
+    ci = (ci+1)%colors.length;
+    gsap.to(h, {color:colors[ci], duration:0.8, ease:"power2.inOut"});
+  }, 2000);
+});
+
+// Scanline effect on dark banners
+allBanners.forEach((b,i) => {
+  if(i%6===1 && b.style.background?.includes('0') ) {
+    const scan = document.createElement('div');
+    scan.style.cssText='position:absolute;top:0;left:0;right:0;height:100%;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);pointer-events:none;z-index:5';
+    b.appendChild(scan);
+  }
+});
+
+// Number counter for every 10th banner
+allBanners.forEach((b,i) => {
+  if(i%10===4) {
+    const cnt = document.createElement('div');
+    cnt.style.cssText=`position:absolute;bottom:80px;right:80px;font-family:'Space Mono',monospace;font-size:5rem;font-weight:700;opacity:0.06;color:inherit;z-index:1;line-height:1`;
+    cnt.textContent=String(i+1).padStart(2,'0');
+    b.appendChild(cnt);
+  }
+});
+
+// Morphing background gradient for every 9th banner
+allBanners.forEach((b,i) => {
+  if(i%9===0 && i>0) {
+    const colors = [['#1a0533','#0d1b4d'],['#0d0500','#1a0000'],['#001428','#002840'],['#050014','#14001a']];
+    const c = colors[Math.floor(i/9)%colors.length];
+    gsap.to(b, {
+      background:`linear-gradient(${i*30}deg, ${c[0]}, ${c[1]})`,
+      duration:8, ease:"sine.inOut", repeat:-1, yoyo:true,
+      scrollTrigger:{trigger:b, start:"top 80%"}
+    });
+  }
+});
+
+updateNav(0);
+
+</script>
+</body>
+</html>

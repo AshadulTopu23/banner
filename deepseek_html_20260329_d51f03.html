@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero 7: Rotating Word</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', system-ui, sans-serif;
+            background: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .static-text {
+            font-size: 2rem;
+            color: white;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .rotating-word {
+            font-size: 5rem;
+            font-weight: 800;
+            color: white;
+            min-height: 120px;
+            margin: 1rem 0;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .mood-selector {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .mood-btn {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .mood-btn:hover {
+            background: white;
+            color: #fda085;
+            transform: scale(1.05);
+        }
+
+        .description {
+            color: white;
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 1rem auto;
+            opacity: 0.9;
+        }
+
+        .cta-btn {
+            background: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #fda085;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 768px) {
+            .rotating-word { font-size: 2.5rem; }
+            .static-text { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="static-text">We build</div>
+        <div class="rotating-word" id="rotatingWord">websites</div>
+        <div class="description" id="description">Modern, responsive, and user-friendly digital experiences</div>
+        
+        <div class="mood-selector">
+            <button class="mood-btn" data-word="websites" data-desc="Modern, responsive websites that convert">🌐 Websites</button>
+            <button class="mood-btn" data-word="apps" data-desc="Powerful mobile and web applications">📱 Apps</button>
+            <button class="mood-btn" data-word="brands" data-desc="Memorable brands that tell your story">✨ Brands</button>
+            <button class="mood-btn" data-word="solutions" data-desc="Custom solutions for complex problems">⚙️ Solutions</button>
+        </div>
+        
+        <button class="cta-btn" id="ctaBtn">Start Your Project →</button>
+    </div>
+
+    <script>
+        const rotatingWord = document.getElementById('rotatingWord');
+        const description = document.getElementById('description');
+        const moodBtns = document.querySelectorAll('.mood-btn');
+        
+        moodBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const word = this.dataset.word;
+                const desc = this.dataset.desc;
+                
+                // Animate out
+                rotatingWord.style.transform = 'scale(0.9)';
+                rotatingWord.style.opacity = '0';
+                description.style.opacity = '0';
+                
+                setTimeout(() => {
+                    rotatingWord.textContent = word;
+                    description.textContent = desc;
+                    rotatingWord.style.transform = 'scale(1)';
+                    rotatingWord.style.opacity = '1';
+                    description.style.opacity = '1';
+                }, 200);
+            });
+        });
+        
+        document.getElementById('ctaBtn').addEventListener('click', () => {
+            const currentWord = rotatingWord.textContent;
+            alert(`Let's build amazing ${currentWord} together!`);
+        });
+        
+        // Auto rotate every 3 seconds
+        let index = 0;
+        const words = ['websites', 'apps', 'brands', 'solutions'];
+        const descriptions = [
+            'Modern, responsive websites that convert',
+            'Powerful mobile and web applications',
+            'Memorable brands that tell your story',
+            'Custom solutions for complex problems'
+        ];
+        
+        setInterval(() => {
+            index = (index + 1) % words.length;
+            rotatingWord.style.transform = 'scale(0.9)';
+            rotatingWord.style.opacity = '0';
+            description.style.opacity = '0';
+            
+            setTimeout(() => {
+                rotatingWord.textContent = words[index];
+                description.textContent = descriptions[index];
+                rotatingWord.style.transform = 'scale(1)';
+                rotatingWord.style.opacity = '1';
+                description.style.opacity = '1';
+            }, 200);
+        }, 3000);
+    </script>
+</body>
+</html>

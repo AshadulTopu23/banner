@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Banner 4 - Real Estate</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', 'Inter', system-ui, sans-serif;
+            background: #121212;
+        }
+
+        .premium-banner {
+            height: 100vh;
+            min-height: 600px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Architectural grid */
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 4rem;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .left {
+            align-self: center;
+        }
+
+        .supertitle {
+            font-size: 0.75rem;
+            letter-spacing: 6px;
+            color: #c0a06b;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            font-weight: 300;
+            color: white;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .gold-text {
+            color: #c0a06b;
+            font-weight: 500;
+        }
+
+        .description {
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            max-width: 450px;
+        }
+
+        .features {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature {
+            text-align: left;
+        }
+
+        .feature-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #c0a06b;
+        }
+
+        .feature-label {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background: #c0a06b;
+            color: #121212;
+            border: none;
+            padding: 14px 36px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-primary:hover {
+            background: #d4af7a;
+            transform: translateY(-2px);
+        }
+
+        /* Right side - property card */
+        .property-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(192, 160, 107, 0.2);
+            padding: 2rem;
+        }
+
+        .property-price {
+            font-size: 2rem;
+            font-weight: 300;
+            color: #c0a06b;
+            margin-bottom: 1rem;
+        }
+
+        .property-address {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .property-details {
+            display: flex;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+            padding: 1rem 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .detail {
+            text-align: center;
+        }
+
+        .detail-number {
+            color: white;
+            font-weight: 600;
+        }
+
+        .detail-label {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        @media (max-width: 968px) {
+            .content {
+                grid-template-columns: 1fr;
+                padding: 2rem;
+                gap: 2rem;
+            }
+            h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="premium-banner">
+        <div class="grid-overlay"></div>
+        <div class="content">
+            <div class="left">
+                <div class="supertitle">✦ RESIDENCES</div>
+                <h1>Where <span class="gold-text">Vision</span><br>Meets Architecture</h1>
+                <div class="description">
+                    Iconic addresses redefining urban luxury. Each residence is a masterpiece 
+                    of design, crafted for the discerning few.
+                </div>
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-value">24/7</div>
+                        <div class="feature-label">Concierge</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-value">∞</div>
+                        <div class="feature-label">Skyline Views</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-value">LEED</div>
+                        <div class="feature-label">Certified</div>
+                    </div>
+                </div>
+                <button class="btn-primary" id="inquireBtn">SCHEDULE PRIVATE TOUR</button>
+            </div>
+            <div class="property-card">
+                <div class="property-price">$4.2M</div>
+                <div class="property-address">432 Park Avenue, PH 62</div>
+                <div class="property-details">
+                    <div class="detail">
+                        <div class="detail-number">4 BD</div>
+                        <div class="detail-label">Bedrooms</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-number">5.5 BA</div>
+                        <div class="detail-label">Bathrooms</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-number">3,842</div>
+                        <div class="detail-label">Sq Ft</div>
+                    </div>
+                </div>
+                <div style="color: rgba(255,255,255,0.4); font-size: 0.75rem;">✦ Virtual tour available upon request</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('inquireBtn').addEventListener('click', () => {
+            alert('Our private client team will reach out within 2 hours.');
+        });
+    </script>
+</body>
+</html>

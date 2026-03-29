@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Banner 1 - Luxury Gold</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', 'Playfair Display', 'Times New Roman', serif;
+            background: #0a0a0a;
+        }
+
+        .premium-banner {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            background: radial-gradient(ellipse at 30% 40%, #1a1a2e 0%, #0a0a0a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Animated gold dust overlay */
+        .premium-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Diagonal lines pattern */
+        .premium-banner::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 40px,
+                rgba(212, 175, 55, 0.03) 40px,
+                rgba(212, 175, 55, 0.03) 80px
+            );
+            pointer-events: none;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 2rem;
+        }
+
+        .supertitle {
+            font-size: 0.9rem;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: #d4af37;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        h1 {
+            font-size: 5.5rem;
+            font-weight: 500;
+            color: #fff;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+            animation: fadeInUp 0.8s ease 0.1s backwards;
+        }
+
+        .gold-text {
+            background: linear-gradient(135deg, #d4af37 0%, #f9d976 50%, #d4af37 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        .divider {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d4af37, #f9d976, #d4af37, transparent);
+            margin: 1.5rem auto;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+            font-family: 'Inter', system-ui, sans-serif;
+            animation: fadeInUp 0.8s ease 0.3s backwards;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.4s backwards;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #d4af37 0%, #f9d976 100%);
+            color: #0a0a0a;
+            border: none;
+            padding: 14px 42px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            color: #d4af37;
+            padding: 14px 42px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-outline:hover {
+            border-color: #d4af37;
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Floating gold particles */
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #d4af37;
+            border-radius: 50%;
+            opacity: 0;
+            animation: floatParticle 8s infinite;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatParticle {
+            0% {
+                opacity: 0;
+                transform: translateY(0) translateX(0);
+            }
+            20% {
+                opacity: 0.8;
+            }
+            80% {
+                opacity: 0.4;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) translateX(50px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8rem; }
+            .supertitle { letter-spacing: 4px; font-size: 0.7rem; }
+            .description { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="premium-banner">
+        <div class="content">
+            <div class="supertitle">EST. 2024</div>
+            <h1>Where <span class="gold-text">Excellence</span><br>Meets Elegance</h1>
+            <div class="divider"></div>
+            <div class="description">
+                Experience unparalleled craftsmanship and timeless design. 
+                Curated exclusively for those who appreciate the finer things.
+            </div>
+            <div class="btn-group">
+                <button class="btn-primary" id="discoverBtn">DISCOVER COLLECTION</button>
+                <button class="btn-outline" id="inquiryBtn">INQUIRE NOW</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating particles
+        const banner = document.querySelector('.premium-banner');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 8 + 's';
+            particle.style.animationDuration = 5 + Math.random() * 5 + 's';
+            particle.style.width = Math.random() * 3 + 1 + 'px';
+            particle.style.height = particle.style.width;
+            banner.appendChild(particle);
+        }
+
+        document.getElementById('discoverBtn').addEventListener('click', () => {
+            alert('Welcome to the world of luxury. Our exclusive collection awaits.');
+        });
+        document.getElementById('inquiryBtn').addEventListener('click', () => {
+            alert('Our concierge team will contact you within 24 hours.');
+        });
+    </script>
+</body>
+</html>

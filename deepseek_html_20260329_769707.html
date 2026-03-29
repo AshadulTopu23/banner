@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero 8: Flash Sale</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', system-ui, sans-serif;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero {
+            width: 100%;
+            max-width: 500px;
+            margin: 2rem;
+        }
+
+        .sale-card {
+            background: white;
+            border-radius: 32px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+        }
+
+        .badge {
+            background: #ff6b6b;
+            color: white;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            margin: 1rem 0;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1.2rem;
+        }
+
+        .sale-price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #ff6b6b;
+            margin-left: 1rem;
+        }
+
+        .timer {
+            background: #f5f5f5;
+            border-radius: 16px;
+            padding: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .timer-label {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .time-unit {
+            text-align: center;
+        }
+
+        .time-number {
+            font-size: 2rem;
+            font-weight: 800;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 12px;
+            min-width: 70px;
+            display: block;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .time-label {
+            font-size: 0.7rem;
+            color: #666;
+            margin-top: 0.25rem;
+        }
+
+        .stock {
+            margin: 1rem 0;
+        }
+
+        .stock-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .stock-fill {
+            width: 0%;
+            height: 100%;
+            background: #ff6b6b;
+            transition: width 0.3s;
+        }
+
+        .btn-buy {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn-buy:hover {
+            background: #ee5a24;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 480px) {
+            .sale-card { padding: 1.5rem; }
+            .time-number { font-size: 1.2rem; min-width: 50px; }
+            .sale-price { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="sale-card">
+            <div class="badge">⚡ FLASH SALE ⚡</div>
+            <h1>Premium Headphones</h1>
+            <p>Studio quality sound with noise cancellation</p>
+            <div class="price">
+                <span class="original-price">$299.99</span>
+                <span class="sale-price">$149.99</span>
+            </div>
+            
+            <div class="timer">
+                <div class="timer-label">Sale ends in:</div>
+                <div class="countdown">
+                    <div class="time-unit">
+                        <span class="time-number" id="hours">00</span>
+                        <div class="time-label">Hours</div>
+                    </div>
+                    <div class="time-unit">
+                        <span class="time-number" id="minutes">00</span>
+                        <div class="time-label">Minutes</div>
+                    </div>
+                    <div class="time-unit">
+                        <span class="time-number" id="seconds">00</span>
+                        <div class="time-label">Seconds</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stock">
+                <div style="font-size: 0.9rem;">🔥 Only <span id="stockCount">47</span> left in stock!</div>
+                <div class="stock-bar">
+                    <div class="stock-fill" id="stockFill"></div>
+                </div>
+            </div>
+            
+            <button class="btn-buy" id="buyBtn">Buy Now - Save 50%</button>
+        </div>
+    </div>
+
+    <script>
+        // Set sale end time (2 hours from now)
+        let endTime = new Date();
+        endTime.setHours(endTime.getHours() + 2);
+        
+        let stockLeft = 47;
+        const stockFill = document.getElementById('stockFill');
+        const stockCount = document.getElementById('stockCount');
+        
+        function updateCountdown() {
+            const now = new Date();
+            const diff = endTime - now;
+            
+            if (diff <= 0) {
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                document.getElementById('buyBtn').textContent = 'Sale Ended';
+                document.getElementById('buyBtn').disabled = true;
+                return;
+            }
+            
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        function updateStock() {
+            const percentage = (stockLeft / 100) * 100;
+            stockFill.style.width = percentage + '%';
+            stockCount.textContent = stockLeft;
+            
+            if (stockLeft <= 10) {
+                stockFill.style.background = '#ff4444';
+            }
+        }
+        
+        updateCountdown();
+        updateStock();
+        setInterval(updateCountdown, 1000);
+        
+        document.getElementById('buyBtn').addEventListener('click', () => {
+            if (stockLeft > 0) {
+                stockLeft--;
+                updateStock();
+                alert(`🎉 Purchased! ${stockLeft} items remaining.`);
+                if (stockLeft === 0) {
+                    alert('Sold out! Thanks for your support!');
+                    document.getElementById('buyBtn').disabled = true;
+                }
+            }
+        });
+        
+        // Simulate stock decrease over time
+        setInterval(() => {
+            if (stockLeft > 0 && Math.random() > 0.7) {
+                stockLeft = Math.max(0, stockLeft - 1);
+                updateStock();
+            }
+        }, 5000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero 10: Interactive Grid</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', system-ui, sans-serif;
+            background: #0f0f0f;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            max-width: 800px;
+        }
+
+        h1 {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+        }
+
+        p {
+            color: #ccc;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .color-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .color-input {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+        }
+
+        .color-input label {
+            color: white;
+        }
+
+        input[type="color"] {
+            width: 40px;
+            height: 40px;
+            border: 2px solid white;
+            border-radius: 50%;
+            cursor: pointer;
+            background: transparent;
+        }
+
+        .btn {
+            background: white;
+            color: #0f0f0f;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Grid background */
+        .grid-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: repeat(20, 1fr);
+            grid-template-rows: repeat(20, 1fr);
+            pointer-events: none;
+        }
+
+        .grid-cell {
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.2s ease;
+            pointer-events: auto;
+            cursor: pointer;
+        }
+
+        .grid-cell:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.02);
+            z-index: 10;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .grid-background { grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(10, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>Create Your<br>Color Story</h1>
+        <p>Click any cell below to paint your world</p>
+        <div class="color-controls">
+            <div class="color-input">
+                <label>🎨</label>
+                <input type="color" id="colorPicker" value="#ff6b6b">
+            </div>
+            <button class="btn" id="resetGrid">Reset Grid</button>
+        </div>
+    </div>
+    
+    <div class="grid-background" id="grid"></div>
+
+    <script>
+        const grid = document.getElementById('grid');
+        const colorPicker = document.getElementById('colorPicker');
+        const resetBtn = document.getElementById('resetGrid');
+        
+        // Create grid cells
+        const cols = 20;
+        const rows = 20;
+        
+        function createGrid() {
+            grid.innerHTML = '';
+            for (let i = 0; i < rows * cols; i++) {
+                const cell = document.createElement('div');
+                cell.classList.add('grid-cell');
+                cell.dataset.originalBg = 'transparent';
+                cell.addEventListener('click', () => {
+                    cell.style.background = colorPicker.value;
+                    cell.style.borderColor = colorPicker.value;
+                });
+                grid.appendChild(cell);
+            }
+        }
+        
+        function resetGrid() {
+            const cells = document.querySelectorAll('.grid-cell');
+            cells.forEach(cell => {
+                cell.style.background = 'transparent';
+                cell.style.borderColor = 'rgba(255,255,255,0.1)';
+            });
+        }
+        
+        createGrid();
+        
+        resetBtn.addEventListener('click', resetGrid);
+        
+        // Dynamic grid size based on screen
+        function adjustGrid() {
+            const isMobile = window.innerWidth < 768;
+            const newCols = isMobile ? 10 : 20;
+            const newRows = isMobile ? 10 : 20;
+            
+            if ((newCols !== cols || newRows !== rows) && grid.children.length !== newCols * newRows) {
+                grid.style.gridTemplateColumns = `repeat(${newCols}, 1fr)`;
+                grid.style.gridTemplateRows = `repeat(${newRows}, 1fr)`;
+                createGrid();
+            }
+        }
+        
+        window.addEventListener('resize', adjustGrid);
+        
+        // Parallax effect on hero text
+        document.addEventListener('mousemove', (e) => {
+            const hero = document.querySelector('.hero');
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            hero.style.transform = `translate(${x}px, ${y}px)`;
+        });
+    </script>
+</body>
+</html>

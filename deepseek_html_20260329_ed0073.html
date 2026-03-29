@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero 1: The Terminal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', 'Fira Code', monospace;
+            background: #0a0a0a;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            position: relative;
+        }
+
+        /* Matrix rain effect */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 255, 0, 0.03) 2px,
+                rgba(0, 255, 0, 0.03) 4px
+            );
+            pointer-events: none;
+        }
+
+        .terminal {
+            background: rgba(0, 0, 0, 0.85);
+            border: 1px solid #00ff00;
+            border-radius: 8px;
+            padding: 2rem;
+            max-width: 800px;
+            width: 90%;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .terminal-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #00ff00;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ff5f56;
+        }
+
+        .dot:nth-child(2) { background: #ffbd2e; }
+        .dot:nth-child(3) { background: #27c93f; }
+
+        .prompt {
+            color: #00ff00;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .cursor-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .typed-text {
+            color: #00ff00;
+            font-size: 2rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .cursor {
+            width: 3px;
+            height: 2.5rem;
+            background: #00ff00;
+            display: inline-block;
+            animation: blink 1s infinite;
+        }
+
+        .description {
+            color: #88ff88;
+            margin: 1.5rem 0;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .cta-button {
+            background: transparent;
+            border: 2px solid #00ff00;
+            color: #00ff00;
+            padding: 12px 32px;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .cta-button:hover {
+            background: #00ff00;
+            color: #0a0a0a;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .typed-text { font-size: 1.2rem; }
+            .cursor { height: 1.8rem; }
+            .terminal { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="terminal">
+            <div class="terminal-header">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <span style="color: #00ff00; margin-left: auto;">user@hero:~</span>
+            </div>
+            <div class="prompt">$ ./initialize --hero</div>
+            <div class="cursor-line">
+                <span class="typed-text" id="typedText"></span>
+                <span class="cursor"></span>
+            </div>
+            <div class="description">
+                > System ready. Terminal interface v2.0<br>
+                > Secure connection established<br>
+                > Ready for commands
+            </div>
+            <button class="cta-button" id="ctaBtn">>_ EXECUTE MISSION</button>
+        </div>
+    </div>
+
+    <script>
+        const texts = ["BUILD THE FUTURE", "WRITE YOUR STORY", "BREAK THE LIMITS", "INNOVATE WITHOUT BOUNDARIES"];
+        let count = 0;
+        let index = 0;
+        let currentText = "";
+        let letter = "";
+
+        function type() {
+            if (count === texts.length) {
+                count = 0;
+            }
+            currentText = texts[count];
+            letter = currentText.slice(0, ++index);
+            document.getElementById("typedText").innerHTML = ">_ " + letter;
+            
+            if (letter.length === currentText.length) {
+                setTimeout(() => {
+                    index = 0;
+                    count++;
+                    type();
+                }, 2000);
+            } else {
+                setTimeout(type, 100);
+            }
+        }
+
+        type();
+
+        document.getElementById("ctaBtn").addEventListener("click", function() {
+            alert("Terminal command executed. Welcome to the future.");
+        });
+    </script>
+</body>
+</html>

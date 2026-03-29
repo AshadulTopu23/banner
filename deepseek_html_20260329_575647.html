@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero 2: Split Screen Color Picker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .hero-split {
+            display: flex;
+            height: 100vh;
+            flex-wrap: wrap;
+        }
+
+        .left {
+            flex: 1;
+            background: #f5f5f5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem;
+            transition: background 0.3s ease;
+        }
+
+        .right {
+            flex: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .badge {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .accent-text {
+            color: #667eea;
+            transition: color 0.3s ease;
+        }
+
+        p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            max-width: 400px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .color-panel {
+            background: rgba(255,255,255,0.95);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            width: 80%;
+            max-width: 300px;
+        }
+
+        .color-panel h3 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .swatches {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+
+        .swatch {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            border: 3px solid transparent;
+        }
+
+        .swatch:hover {
+            transform: scale(1.1);
+        }
+
+        .swatch.active {
+            border-color: white;
+            box-shadow: 0 0 0 2px #333;
+        }
+
+        .current-color {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .hero-split { flex-direction: column; }
+            .left, .right { padding: 2rem; min-height: 50vh; }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-split">
+        <div class="left">
+            <div class="badge">✦ PICK YOUR STYLE</div>
+            <h1>Create <span class="accent-text" id="accentSpan">bold</span><br>experiences</h1>
+            <p>Choose your accent color and watch the magic happen. Every brand has a unique voice—find yours.</p>
+            <div class="cta-group">
+                <button class="btn-primary" id="mainCta">Get Started</button>
+                <button class="btn-secondary">Learn More</button>
+            </div>
+        </div>
+        <div class="right" id="colorPanel">
+            <div class="color-panel">
+                <h3>🎨 Pick Your Color</h3>
+                <div class="swatches">
+                    <div class="swatch" style="background: #667eea;" data-color="#667eea"></div>
+                    <div class="swatch" style="background: #f093fb;" data-color="#f093fb"></div>
+                    <div class="swatch" style="background: #4facfe;" data-color="#4facfe"></div>
+                    <div class="swatch" style="background: #43e97b;" data-color="#43e97b"></div>
+                    <div class="swatch" style="background: #fa709a;" data-color="#fa709a"></div>
+                </div>
+                <div class="current-color" id="currentColorDisplay">Current: #667eea</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const swatches = document.querySelectorAll('.swatch');
+        const accentSpan = document.getElementById('accentSpan');
+        const btnPrimary = document.querySelector('.btn-primary');
+        const btnSecondary = document.querySelector('.btn-secondary');
+        const rightPanel = document.getElementById('colorPanel');
+        const currentColorDisplay = document.getElementById('currentColorDisplay');
+        
+        let currentColor = '#667eea';
+
+        swatches.forEach(swatch => {
+            swatch.addEventListener('click', function() {
+                swatches.forEach(s => s.classList.remove('active'));
+                this.classList.add('active');
+                currentColor = this.dataset.color;
+                
+                // Update all elements with the new color
+                accentSpan.style.color = currentColor;
+                btnPrimary.style.background = currentColor;
+                btnSecondary.style.borderColor = currentColor;
+                btnSecondary.style.color = currentColor;
+                rightPanel.style.background = `linear-gradient(135deg, ${currentColor}80, ${currentColor})`;
+                currentColorDisplay.textContent = `Current: ${currentColor}`;
+            });
+        });
+
+        document.getElementById('mainCta').addEventListener('click', () => {
+            alert(`You've chosen the ${accentSpan.textContent} path! Let's go!`);
+        });
+    </script>
+</body>
+</html>

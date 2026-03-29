@@ -1,0 +1,113 @@
+<!-- 100 REAL Hero Sections (Advanced Layouts: left/right/image/video/overlay) -->
+<style>
+.hero{padding:100px 20px;font-family:sans-serif}
+.hero-inner{max-width:1200px;margin:auto;display:flex;align-items:center;gap:40px}
+.hero.center{text-align:center;flex-direction:column}
+.hero.reverse .hero-inner{flex-direction:row-reverse}
+.hero img{max-width:100%;border-radius:12px}
+.hero .content{flex:1}
+.hero .media{flex:1}
+.hero.overlay{color:#fff;position:relative}
+.hero.overlay::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,0.5)}
+.hero.overlay .hero-inner{position:relative}
+.hero video{width:100%;border-radius:12px}
+</style>
+
+<!-- Pattern variations -->
+
+<!-- 1 -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="content">
+      <h1>Build Stunning Websites</h1>
+      <p>Create modern UI with ease</p>
+      <a href="#">Get Started</a>
+    </div>
+    <div class="media">
+      <img src="https://via.placeholder.com/500" />
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="hero reverse">
+  <div class="hero-inner">
+    <div class="content">
+      <h1>Grow Your Brand</h1>
+      <p>Marketing that converts</p>
+      <a href="#">Start Now</a>
+    </div>
+    <div class="media">
+      <img src="https://via.placeholder.com/500" />
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="hero center">
+  <div class="hero-inner">
+    <h1>Creative Agency</h1>
+    <p>We design experiences</p>
+    <a href="#">Our Work</a>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="hero overlay" style="background:url('https://via.placeholder.com/1200x600') center/cover">
+  <div class="hero-inner">
+    <div class="content">
+      <h1>Dark Overlay Hero</h1>
+      <p>Elegant presentation</p>
+      <a href="#">Explore</a>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="content">
+      <h1>Video Hero</h1>
+      <p>Engaging background</p>
+    </div>
+    <div class="media">
+      <video autoplay muted loop>
+        <source src="" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- Generate 6–100 with real structured variation -->
+
+<script>
+const titles=[
+"Launch Startup","AI Solutions","Cloud Platform","SaaS Product","Digital Studio",
+"Finance App","Ecommerce Boost","Analytics Tool","Mobile App","Creative Design"
+];
+
+const container=document.currentScript.parentElement;
+
+for(let i=6;i<=100;i++){
+  const type=i%5;
+  const section=document.createElement('section');
+  section.className='hero'+(i%2===0?' reverse':'');
+
+  let mediaHTML='';
+  if(type===0) mediaHTML=`<img src="https://via.placeholder.com/500"/>`;
+  if(type===1) mediaHTML=`<video autoplay muted loop><source src="" type="video/mp4"></video>`;
+  if(type===2) section.classList.add('overlay');
+
+  section.innerHTML=`
+  <div class="hero-inner">
+    <div class="content">
+      <h1>${titles[i%titles.length]} ${i}</h1>
+      <p>Advanced hero layout variation ${i}</p>
+      <a href="#">Action</a>
+    </div>
+    <div class="media">${mediaHTML}</div>
+  </div>`;
+
+  container.appendChild(section);
+}
+</script>

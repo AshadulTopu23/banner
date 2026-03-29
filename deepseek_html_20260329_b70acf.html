@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero 9: The Question</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', system-ui, sans-serif;
+            background: #0a0a0a;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 2rem;
+            max-width: 900px;
+        }
+
+        .question {
+            font-size: 4rem;
+            font-weight: 700;
+            color: white;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+        }
+
+        .answer-area {
+            margin: 2rem 0;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        input {
+            padding: 16px 24px;
+            font-size: 1rem;
+            border: 2px solid #333;
+            background: #1a1a1a;
+            color: white;
+            border-radius: 12px;
+            width: 300px;
+            font-family: inherit;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #00ff88;
+        }
+
+        button {
+            padding: 16px 32px;
+            font-size: 1rem;
+            background: #00ff88;
+            color: #0a0a0a;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0,255,136,0.3);
+        }
+
+        .response {
+            margin-top: 2rem;
+            font-size: 1.2rem;
+            color: #888;
+            min-height: 80px;
+        }
+
+        .promise-list {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .promise-item {
+            color: #666;
+            font-size: 0.9rem;
+            border-left: 2px solid #00ff88;
+            padding-left: 1rem;
+            text-align: left;
+        }
+
+        @media (max-width: 768px) {
+            .question { font-size: 2rem; }
+            .input-group { flex-direction: column; align-items: center; }
+            input { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="question">
+            What if work<br>
+            didn't feel like work?
+        </div>
+        
+        <div class="answer-area">
+            <div class="input-group">
+                <input type="text" id="userAnswer" placeholder="Your answer..." autocomplete="off">
+                <button id="submitAnswer">Share Your Thought</button>
+            </div>
+            <div class="response" id="response"></div>
+        </div>
+        
+        <div class="promise-list">
+            <div class="promise-item">
+                <strong>🎯 Purpose</strong><br>
+                Meaningful projects
+            </div>
+            <div class="promise-item">
+                <strong>⚡ Flow</strong><br>
+                Work that energizes
+            </div>
+            <div class="promise-item">
+                <strong>🤝 Community</strong><br>
+                Collaboration over competition
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const submitBtn = document.getElementById('submitAnswer');
+        const userAnswer = document.getElementById('userAnswer');
+        const responseDiv = document.getElementById('response');
+        
+        const responses = [
+            "That's powerful. We believe work should be play.",
+            "Love that perspective! Let's build that reality.",
+            "You're not alone. We're creating exactly that.",
+            "Inspiring. Let's make work feel like purpose.",
+            "Amazing thought. Join us in redefining work."
+        ];
+        
+        submitBtn.addEventListener('click', () => {
+            const answer = userAnswer.value.trim();
+            if (answer) {
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                responseDiv.innerHTML = `
+                    <div style="background: #1a1a1a; padding: 1rem; border-radius: 12px; border-left: 4px solid #00ff88;">
+                        <strong style="color: #00ff88;">You said:</strong> "${answer}"<br><br>
+                        <strong>✨ ${randomResponse}</strong>
+                    </div>
+                `;
+                userAnswer.value = '';
+            } else {
+                responseDiv.innerHTML = '<span style="color: #ff6b6b;">Type something... we\'re listening.</span>';
+            }
+        });
+        
+        userAnswer.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                submitBtn.click();
+            }
+        });
+        
+        // Auto-type effect for the question
+        const question = "What if work didn't feel like work?";
+        const questionElement = document.querySelector('.question');
+        let i = 0;
+        
+        function typeQuestion() {
+            if (i < question.length) {
+                questionElement.textContent = question.substring(0, i + 1);
+                i++;
+                setTimeout(typeQuestion, 50);
+            }
+        }
+        
+        // Start typing effect after page load
+        setTimeout(typeQuestion, 500);
+    </script>
+</body>
+</html>

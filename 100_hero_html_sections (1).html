@@ -1,0 +1,63 @@
+<!-- 100 Premium Banner Sections with Slider + GSAP Animation -->
+
+<!-- Include Swiper & GSAP -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
+<style>
+body{margin:0;font-family:sans-serif}
+.banner{position:relative;height:100vh;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center}
+.banner .content{z-index:2}
+.banner::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,0.5)}
+.banner h1{font-size:48px;margin-bottom:10px}
+.banner p{font-size:18px;margin-bottom:20px}
+.banner a{padding:10px 25px;background:#fff;color:#000;text-decoration:none;border-radius:6px}
+.swiper{height:100vh}
+</style>
+
+<div class="swiper banner-slider">
+  <div class="swiper-wrapper">
+
+    <!-- 100 Slides -->
+    
+    <!-- Slide Template -->
+    
+    <!-- JS will generate slides -->
+
+  </div>
+</div>
+
+<script>
+const wrapper=document.querySelector('.swiper-wrapper');
+
+for(let i=1;i<=100;i++){
+  const slide=document.createElement('div');
+  slide.className='swiper-slide banner';
+  slide.style.background=`url(https://picsum.photos/seed/${i}/1600/900) center/cover`;
+
+  slide.innerHTML=`
+    <div class="content">
+      <h1>Premium Banner ${i}</h1>
+      <p>High quality animated hero section ${i}</p>
+      <a href="#">Explore</a>
+    </div>
+  `;
+
+  wrapper.appendChild(slide);
+}
+
+// Swiper Init
+const swiper=new Swiper('.banner-slider',{
+  loop:true,
+  autoplay:{delay:3000},
+  speed:1200
+});
+
+// GSAP Animation
+swiper.on('slideChangeTransitionStart',()=>{
+  gsap.from('.swiper-slide-active h1',{y:50,opacity:0,duration:0.8});
+  gsap.from('.swiper-slide-active p',{y:30,opacity:0,duration:1,delay:0.2});
+  gsap.from('.swiper-slide-active a',{scale:0.8,opacity:0,duration:0.6,delay:0.4});
+});
+</script>
